@@ -3,9 +3,9 @@ import argparse
 
 def read_input():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--Info", type=str, required=False, default=None)
-    parser.add_argument("--PaidInfo", type=str, required=False, default=None)
-    parser.add_argument("--o", type=str, required=False, default=None)
+    parser.add_argument("--Info", type=str, required=False, default=None, help="memberInfo.csv file path")
+    parser.add_argument("--PaidInfo", type=str, required=False, default=None, help="memberPaidInfo.csv file path")
+    parser.add_argument("--o", type=str, required=False, default=None, help="output filename")
 
     args = parser.parse_args()
 
