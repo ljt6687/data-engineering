@@ -1,4 +1,5 @@
 from data_cleaner import MemberDataCleaner
+from data_analyzer import DataAnalyzer
 import pandas as pd
 
 class DataPipeline():
@@ -18,3 +19,7 @@ class DataPipeline():
         #print(conflicts_removed_df)
 
         conflicts_removed_df.to_csv("../data/output/outputFile.csv", index=False)
+
+        data_analyzer = DataAnalyzer(mem_clean_info_df=conflicts_removed_df)
+        max_value_member_info = data_analyzer.highest_paid_amount()
+        print(max_value_member_info)
