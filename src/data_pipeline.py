@@ -1,3 +1,10 @@
+"""
+data_pipeline.py
+
+This module contains file handling for I/O and calls helper functions
+from other modules in sequence to create the data pipeline.
+"""
+
 from data_cleaner import MemberDataCleaner
 from data_analyzer import DataAnalyzer
 import pandas as pd
@@ -5,30 +12,69 @@ import os
 from datetime import datetime
 
 class DataPipeline():
+    """
+    A class used to create and run the data pipeline for member info.
+
+    Attributes
+    ----------
+    logfile_name: str
+        a formatted string for the name of the logfile
+    logfile: TextIOWrapper
+        the IO wrapper to write to the logfile
+    member_info_filename: str
+        the full path to the memberInfo.csv
+    member_paid_info_filename: str
+        the full path to the memberPaidInfo.csv
+    member_info_df: pd.DataFrame
+        the dataframe for the memberInfo.csv file
+    member_paid_info_df: pd.DataFrame
+        the dataframe for the memberPaidInfo.csv file
+    out_filename: str
+        the full path to the output file
+    
+    Methods
+    -------
+    run_data_pipeline()
+        Calls functions from other modules in sequence to create the data pipeline
+    """
     
     def __init__(self, member_info_filename=None, member_paid_info_filename=None, out_filename=None):
-        PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        """
+        Parameters
+        ----------
+        member_info_filename: str
+            the full file path to memberInfo.csv
+        member_paid_info_filename: str
+            the full file path to memberPaidInfo.csv
+        out_filename: str
+            the file name for the output file
+        """
+
+        PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")) # Full system path to project root
         current_time = datetime.now()
         current_day_str = current_time.strftime('%Y_%m_%d_')
         current_time_str = current_time.strftime('%Y_%m_%d_%H_%M_%S_')
         
+        # logfile full path
         self.logfile_name = PROJECT_ROOT + f"/logs/{current_day_str[:-4]}/{current_day_str}member_info_pipeline_runs"
         os.makedirs(os.path.dirname(self.logfile_name), exist_ok=True)
         self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("-----BEGIN MEMBER INFO DATA PIPELINE-----" + "\n")
+        self.logfile.write("\n-----BEGIN MEMBER INFO DATA PIPELINE-----" + "\n")
         self.logfile.write(f"Time Began: {current_time_str[:-1]}" + "\n")
 
+        # default csv file paths
         if member_info_filename == None and member_paid_info_filename == None:
             member_info_filename = PROJECT_ROOT + "/data/input/memberInfo.csv"
             member_paid_info_filename = PROJECT_ROOT + "/data/input/memberPaidInfo.csv"
 
-
+        # create dataframes
         self.member_info_df = pd.read_csv(member_info_filename, index_col=False)
         #print(member_info_df)
         
         self.member_paid_info_df = pd.read_csv(member_paid_info_filename, index_col=False)
         #print(member_paid_info_df)
 
+        # handle input for output filename
         if out_filename == None:
             self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}cleaned_member_info.csv"
         else:
@@ -43,7 +89,21 @@ class DataPipeline():
         self.logfile.write(f"Output filepath: {self.out_filename}" + "\n")
         self.logfile.close()
 
-    def run_data_pipeline(self):
+    def run_data_pipeline(self) -> None:
+        """
+        Calls functions from data_cleaner and data_analyzer in sequence to run the data pipeline.
+        
+        Parameters
+        ----------
+        ----------
+
+        Returns
+        -------
+        None
+        
+        """
+
+        # Merge CSV files and remove conflicting names
         data_cleaner = MemberDataCleaner(mem_info_df=self.member_info_df, mem_paid_info_df=self.member_paid_info_df, logfile_name=self.logfile_name)
         member_info_merged_df = data_cleaner.keep_only_mem_info()
         #print(member_info_merged_df)
@@ -53,18 +113,21 @@ class DataPipeline():
 
         conflicts_removed_df.to_csv(self.out_filename, index=False)
 
+        # Log step
         self.logfile = open(self.logfile_name, "a")
         self.logfile.write(f"Cleaned data has been written to file: {self.out_filename}" + "\n")
         self.logfile.close()
 
+        # Obtain the necessary metrics from the cleaned dataframe
         data_analyzer = DataAnalyzer(mem_clean_info_df=conflicts_removed_df, logfile_name=self.logfile_name)
         max_value_member_info = data_analyzer.highest_paid_amount()
         #print(max_value_member_info)
         
         totals = data_analyzer.total_paid_amount()
         total_paid_amount, num_entries = totals['total_paid_amount'], totals['num_entries']
-        print(f"Total paidAmount: {total_paid_amount} | Number of entries summed: {num_entries}")
+        #print(f"Total paidAmount: {total_paid_amount} | Number of entries summed: {num_entries}")
 
+        # Log step
         self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("-----END MEMBER INFO DATA PIPELINE-----" + "\n\n")
+        self.logfile.write("-----END MEMBER INFO DATA PIPELINE-----" + "\n")
         self.logfile.close()
