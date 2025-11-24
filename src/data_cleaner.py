@@ -12,6 +12,7 @@ class MemberDataCleaner():
     
     def remove_conflicting_names(self, merged_df):
         merged_df['firstname_y'] = merged_df['firstname_y'].fillna(merged_df['firstname_x'])
+        
         self.mem_info_merged_df = merged_df[merged_df['firstname_x'] == merged_df['firstname_y']]
         return self.mem_info_merged_df
 
