@@ -22,4 +22,7 @@ class DataPipeline():
 
         data_analyzer = DataAnalyzer(mem_clean_info_df=conflicts_removed_df)
         max_value_member_info = data_analyzer.highest_paid_amount()
-        print(max_value_member_info)
+        #print(max_value_member_info)
+        totals = data_analyzer.total_paid_amount()
+        total_paid_amount, num_entries = totals['total_paid_amount'], totals['num_entries']
+        print(f"Total paidAmount: {total_paid_amount} | Number of entries summed: {num_entries}")
