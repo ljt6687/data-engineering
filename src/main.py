@@ -14,6 +14,8 @@ def main():
     conflicts_removed_df = data_cleaner.remove_conflicting_names(member_info_merged_df)
     print(conflicts_removed_df)
 
+    conflicts_removed_df.to_csv("../data/output/outputFile.csv", index=False)
+
 
 if __name__ == '__main__':
     main()

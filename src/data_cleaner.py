@@ -20,13 +20,3 @@ class MemberDataCleaner():
         clean_names_df = clean_names_df.drop(columns=["firstName", "lastName"])
         self.mem_info_merged_df = clean_names_df
         return self.mem_info_merged_df
-
-    # def create_fullname(self, merged_df):
-    #     cleaned_df = merged_df.copy()
-    #     cleaned_df = cleaned_df.drop('firstname_y', axis=1)
-    #     cleaned_df['fullname'] = cleaned_df['firstname_x'] + " " + cleaned_df['lastname']
-        
-    #     cleaned_df = cleaned_df.drop(columns=["firstname_x", "lastname"])
-    #     cleaned_df = cleaned_df[['id', 'fullname'] + ['paid amount']]
-
-    #     return cleaned_df
