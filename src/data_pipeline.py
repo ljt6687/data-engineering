@@ -8,6 +8,7 @@ This module contains file handling for I/O and calls helper functions
 from other modules in sequence to create the data pipeline.
 """
 
+from data_validator import DataValidator
 from data_cleaner import MemberDataCleaner
 from data_analyzer import DataAnalyzer
 import pandas as pd
@@ -105,6 +106,10 @@ class DataPipeline():
         None
         
         """
+
+        data_validator = DataValidator()
+        data_validator.validate_columns(member_info_df=self.member_info_df, member_paid_info_df=self.member_paid_info_df)
+        data_validator.validate_entry_datatypes(member_info_df=self.member_info_df, member_paid_info_df=self.member_paid_info_df)
 
         # Merge CSV files and remove conflicting names
         data_cleaner = MemberDataCleaner(mem_info_df=self.member_info_df, mem_paid_info_df=self.member_paid_info_df, logfile_name=self.logfile_name)
