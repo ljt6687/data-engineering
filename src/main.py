@@ -1,5 +1,8 @@
 """
 main.py
+Author: Lorenzo Tantalo
+Created: 2025-11-24
+Last Updated: 2025-11-24
 
 This module contains the optional input argument handling that uses argparse,
 and creates an instance of DataPipeline to run the data pipeline.

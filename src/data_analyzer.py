@@ -1,5 +1,8 @@
 """
 data_analyzer.py
+Author: Lorenzo Tantalo
+Created: 2025-11-24
+Last Updated: 2025-11-24
 
 This module contains functions for analyzing the cleaned
 member dataframe.

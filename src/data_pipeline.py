@@ -1,5 +1,8 @@
 """
 data_pipeline.py
+Author: Lorenzo Tantalo
+Created: 2025-11-24
+Last Updated: 2025-11-24
 
 This module contains file handling for I/O and calls helper functions
 from other modules in sequence to create the data pipeline.
