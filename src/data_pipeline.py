@@ -62,9 +62,13 @@ class DataPipeline():
         # logfile full path
         self.logfile_name = PROJECT_ROOT + f"/logs/{current_day_str[:-4]}/{current_day_str}member_info_pipeline_runs"
         os.makedirs(os.path.dirname(self.logfile_name), exist_ok=True)
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("\n-----BEGIN MEMBER INFO DATA PIPELINE-----" + "\n")
-        self.logfile.write(f"Time Began: {current_time_str[:-1]}" + "\n")
+        try:
+            self.logfile = open(self.logfile_name, "a")
+            self.logfile.write("\n-----BEGIN MEMBER INFO DATA PIPELINE-----" + "\n")
+            self.logfile.write(f"Time Began: {current_time_str[:-1]}" + "\n")
+            self.logfile.close()
+        except:
+            raise OSError(f"Error writing to {self.logfile_name}")
 
         # default csv file paths
         if member_info_filename == None and member_paid_info_filename == None:
@@ -72,26 +76,34 @@ class DataPipeline():
             member_paid_info_filename = PROJECT_ROOT + "/data/input/memberPaidInfo.csv"
 
         # create dataframes
-        self.member_info_df = pd.read_csv(member_info_filename, index_col=False)
-        #print(member_info_df)
-        
-        self.member_paid_info_df = pd.read_csv(member_paid_info_filename, index_col=False)
-        #print(member_paid_info_df)
+        try:
+            self.member_info_df = pd.read_csv(member_info_filename, index_col=False)
+        except:
+            raise OSError(f"Failed to read {member_info_filename} CSV file")
+
+        try:
+            self.member_paid_info_df = pd.read_csv(member_paid_info_filename, index_col=False)
+        except:
+            raise OSError(f"Failed to read {member_paid_info_filename} CSV file")
 
         # handle input for output filename
         if out_filename == None:
             self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}cleaned_member_info.csv"
         else:
-            if out_filename[-4:] != ".csv":
+            if not out_filename.endswith(".csv"):
                 self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}.csv"
             else:
                 self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}"
         
         os.makedirs(os.path.dirname(self.out_filename), exist_ok=True)
-        self.logfile.write(f"memberInfo.csv filepath: {member_info_filename}" + "\n")
-        self.logfile.write(f"memberPaidInfo.csv filepath: {member_paid_info_filename}" + "\n")
-        self.logfile.write(f"Output filepath: {self.out_filename}" + "\n")
-        self.logfile.close()
+        try:
+            self.logfile = open(self.logfile_name, "a")
+            self.logfile.write(f"memberInfo.csv filepath: {member_info_filename}" + "\n")
+            self.logfile.write(f"memberPaidInfo.csv filepath: {member_paid_info_filename}" + "\n")
+            self.logfile.write(f"Output filepath: {self.out_filename}" + "\n")
+            self.logfile.close()
+        except:
+            raise OSError(f"Error writing to {self.logfile_name}")
 
     def run_data_pipeline(self) -> None:
         """

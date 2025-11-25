@@ -34,6 +34,7 @@ class MemberDataCleaner():
         removes conflicting names in the merged member info dataframe
 
     """
+    
     def __init__(self, mem_info_df, mem_paid_info_df, logfile_name):
         """
         Parameters
@@ -45,6 +46,7 @@ class MemberDataCleaner():
         logfile_name: str
             a formatted string for the name of the logfile
         """
+        
         self.mem_info_df = mem_info_df
         self.mem_paid_info_df = mem_paid_info_df
         self.mem_info_merged_df = None
