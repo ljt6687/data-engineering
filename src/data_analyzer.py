@@ -124,6 +124,7 @@ class DataAnalyzer():
         plt.xticks(rotation=45, ha="right")
         plt.ylabel("Paid Amount")
 
+        plt.tight_layout()
         plt.show()
 
         metrics = self.mem_clean_info_df['paidAmount'].describe()

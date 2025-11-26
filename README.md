@@ -2,8 +2,8 @@
 title: Data-Engineering
 description: A Data Pipeline to ingest, process, and prepare data for analysis
 author: Lorenzo Tantalo
-Creation Date: November 24, 2025
-Revision Date: November 26, 2025
+Creation Date: 2025-11-24
+Revision Date: 2025-11-26
 ---
 
 # Overview
@@ -21,11 +21,11 @@ This GitHub repository holds the code for a modular data pipeline that ingests, 
 3. Run main.py
     1. Enter this line: python main.py
 4. Finding the results
-    1. The cleaned CSV file and auto-generated report will be in data -> output -> *todays_date* and are named: *todays_datetime*_cleaned_member_info.csv and *todays_datetime*_auto_report.txt. They are the bottom 2 files in the directory.
-    2. The design document is a markdown file that is named 'project_design.md' in the project root.
-    3. There is also a file named 'report.txt' in the project root that was manually generated with extra information based upon the default data. There is a supporting chart named 'paidAmount_bar_chart.png' also in the project root.
+    1. The cleaned CSV file and auto-generated report will be in data -> output -> *todays_date* and are named: "*todays_datetime*_cleaned_member_info.csv" and "*todays_datetime*_auto_report.txt". They are the bottom two files in the directory.
+    2. The design document is a markdown file that is named "project_design.md" in the project root.
+    3. There is also a file named "report.txt" in the project root that was manually generated with extra information based upon the default data. There is a supporting chart named "paidAmount_bar_chart.png" also in the project root.
 5. Extra Features
-    1. You can optionally enter file paths to two input csv files of the same format using --Info *memberInfo file path* and --PaidInfo *memberPaidInfo.csv file path*
-    2. You can optionally specify an output file name using --o *output file name[.csv]*
-    3. There is a 'logs' subdirectory where you can see every program run and the series of steps it completed.
-    4. There is a chart named 'paidAmount_bar_chart.png' to support the manually made report based upon the default data.
+    1. You can optionally enter file paths to two input csv files of the same format using --Info "*memberInfo file path*" and --PaidInfo "*memberPaidInfo.csv file path*"
+    2. You can optionally specify an output file name using --o "*output file name*[.csv]"
+    3. There is a "logs" subdirectory where you can see every program run and the series of steps it completed.
+    4. There is a chart named "paidAmount_bar_chart.png" to support the manually made report based upon the default data.
