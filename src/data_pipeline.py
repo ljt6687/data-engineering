@@ -35,6 +35,8 @@ class DataPipeline():
         the dataframe for the memberPaidInfo.csv file
     out_filename: str
         the full path to the output file
+    report_filename: str
+        the full path to the auto-generated report file
     
     Methods
     -------
@@ -86,7 +88,7 @@ class DataPipeline():
         except:
             raise OSError(f"Failed to read {member_paid_info_filename} CSV file")
 
-        # handle input for output filename
+        # handle input for output and report filename
         if out_filename == None:
             self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}cleaned_member_info.csv"
         else:
@@ -94,6 +96,8 @@ class DataPipeline():
                 self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}.csv"
             else:
                 self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}"
+
+        self.report_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}auto_report.txt"
         
         os.makedirs(os.path.dirname(self.out_filename), exist_ok=True)
         try:
@@ -146,6 +150,16 @@ class DataPipeline():
         totals = data_analyzer.total_paid_amount()
         total_paid_amount, num_entries = totals['total_paid_amount'], totals['num_entries']
         #print(f"Total paidAmount: {total_paid_amount} | Number of entries summed: {num_entries}")
+
+        self.logfile = open(self.report_filename, "a")
+        self.logfile.write("The member information of the member(s) with the max paid amount is displayed here:\n\n")
+        max_value_copy = max_value_member_info.copy()
+        max_value_copy = max_value_copy.reset_index()
+        for i in range(len(max_value_copy)):
+            self.logfile.write(f"The member's ID is {max_value_copy.loc[i, 'memberId']}.\n")
+            self.logfile.write(f"The member's full name is {max_value_copy.loc[i, 'fullName']}.\n")
+            self.logfile.write(f"The member's paid amount is {max_value_copy.loc[i, 'paidAmount']}.\n\n")
+        self.logfile.write(f"The total paid amount among the {num_entries} valid member entries is {total_paid_amount}.\n")
 
         # Log step
         self.logfile = open(self.logfile_name, "a")

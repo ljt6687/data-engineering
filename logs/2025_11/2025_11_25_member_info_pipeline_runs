@@ -248,3 +248,78 @@ Time Began: 2025_11_25_16_56_57
 memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
 memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
 Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_16_56_57_cleaned_member_info.csv
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_17_19_02
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_19_02_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_19_02_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_17_19_37
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_19_37_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_19_37_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_17_21_58
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_21_58_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_21_58_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_17_22_15
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_22_15_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_22_15_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+-----END MEMBER INFO DATA PIPELINE-----
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_17_23_25
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_23_25_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_17_23_25_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+-----END MEMBER INFO DATA PIPELINE-----
+
+-----BEGIN MEMBER INFO DATA PIPELINE-----
+Time Began: 2025_11_25_19_42_11
+memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_19_42_11_cleaned_member_info.csv
+member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_19_42_11_cleaned_member_info.csv
+Member entrie(s) with the max paidAmount have been retrieved.
+Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+-----END MEMBER INFO DATA PIPELINE-----
