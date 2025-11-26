@@ -164,3 +164,6 @@ class DataPipeline():
 
         # Log step
         self.logger.info("-----END MEMBER INFO DATA PIPELINE-----")
+
+        # Optional extra data analysis
+        # data_analyzer.extra_analysis()
