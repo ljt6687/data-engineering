@@ -1,0 +1,7 @@
+The member information of the member(s) with the max paid amount is displayed here:
+
+The member's ID is 18.
+The member's full name is Noah Gragson.
+The member's paid amount is 99.
+
+The total paid amount among the 20 valid member entries is 1192.

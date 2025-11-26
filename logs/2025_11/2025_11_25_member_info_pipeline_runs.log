@@ -1,0 +1,97 @@
+
+2025-11-25 20:39:17 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 20:39:17 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 20:39:17 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 20:39:17 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_20_39_17_cleaned_member_info.csv
+2025-11-25 20:39:17 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 20:39:17 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 20:39:17 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 20:39:17 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_20_39_17_cleaned_member_info.csv
+2025-11-25 20:39:17 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 20:39:17 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 20:39:17 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+
+2025-11-25 20:43:08 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 20:43:08 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 20:43:08 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 20:43:08 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_20_43_08_cleaned_member_info.csv
+2025-11-25 20:43:08 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 20:43:08 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 20:43:08 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 20:43:08 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_20_43_08_cleaned_member_info.csv
+2025-11-25 20:43:08 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 20:43:08 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 20:43:08 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:15:50 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:15:50 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:15:50 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:15:50 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_15_50_cleaned_member_info.csv
+2025-11-25 21:16:37 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:16:37 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:16:37 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:16:37 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_16_37_cleaned_member_info.csv
+2025-11-25 21:17:02 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:17:02 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:17:02 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:17:02 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_17_02_cleaned_member_info.csv
+2025-11-25 21:17:02 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 21:17:02 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 21:17:02 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 21:17:02 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_17_02_cleaned_member_info.csv
+2025-11-25 21:17:02 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 21:17:02 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 21:17:02 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+
+2025-11-25 21:20:03 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:20:03 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:20:03 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:20:03 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_20_03_cleaned_member_info.csv
+2025-11-25 21:20:03 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 21:20:03 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 21:20:03 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 21:20:03 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_20_03_cleaned_member_info.csv
+2025-11-25 21:20:03 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 21:20:03 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 21:20:03 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+
+2025-11-25 21:20:23 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:20:23 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:20:23 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:20:23 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_20_23_cleaned_member_info.csv
+2025-11-25 21:20:23 [ERROR] data_validator - Column 'paidAmount' has type: [<class 'str'>]  |  Expected Type: <class 'int'>
+
+2025-11-25 21:22:37 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:22:37 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:22:37 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:22:37 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_22_37_cleaned_member_info.csv
+2025-11-25 21:22:37 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 21:22:37 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 21:22:37 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 21:22:37 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_22_37_cleaned_member_info.csv
+2025-11-25 21:22:37 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 21:22:37 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 21:22:37 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+
+2025-11-25 21:52:14 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 21:52:14 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 21:52:14 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 21:52:14 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_52_14_cleaned_member_info.csv
+2025-11-25 21:52:14 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 21:52:14 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 21:52:14 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 21:52:14 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_21_52_14_cleaned_member_info.csv
+2025-11-25 21:52:14 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 21:52:14 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 21:52:14 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----
+
+2025-11-25 22:13:10 [INFO] data_pipeline - -----BEGIN MEMBER INFO DATA PIPELINE-----
+2025-11-25 22:13:10 [INFO] data_pipeline - memberInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberInfo.csv
+2025-11-25 22:13:10 [INFO] data_pipeline - memberPaidInfo.csv filepath: C:\Users\loren\Computer Science\data-engineering/data/input/memberPaidInfo.csv
+2025-11-25 22:13:10 [INFO] data_pipeline - Output filepath: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_22_13_10_cleaned_member_info.csv
+2025-11-25 22:13:10 [INFO] data_cleaner - member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.
+2025-11-25 22:13:10 [INFO] data_cleaner - NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.
+2025-11-25 22:13:10 [INFO] data_cleaner - Member entries with conflicting names have been dropped, and 'firstName' and 'lastName' columns have been dropped.
+2025-11-25 22:13:10 [INFO] data_pipeline - Cleaned data has been written to file: C:\Users\loren\Computer Science\data-engineering/data/output/2025_11_25/2025_11_25_22_13_10_cleaned_member_info.csv
+2025-11-25 22:13:10 [INFO] data_analyzer - Member entrie(s) with the max paidAmount have been retrieved.
+2025-11-25 22:13:10 [INFO] data_analyzer - Total Sum of paidAmount for all valid member entries and the number of valid member entries has been found.
+2025-11-25 22:13:10 [INFO] data_pipeline - -----END MEMBER INFO DATA PIPELINE-----

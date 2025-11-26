@@ -2,13 +2,15 @@
 data_analyzer.py
 Author: Lorenzo Tantalo
 Created: 2025-11-24
-Last Updated: 2025-11-24
+Last Updated: 2025-11-25
 
 This module contains functions for analyzing the cleaned
 member dataframe.
 """
 
 import pandas as pd
+from logging_setup import setup_logging
+import logging
 
 class DataAnalyzer():
     """
@@ -20,8 +22,8 @@ class DataAnalyzer():
         the cleaned member info dataframe
     logfile_name: str
         a formatted string for the name of the logfile
-    logfile: TextIOWrapper | None = None
-        is used to write to the logfile
+    logger: logging.Logger
+        the Logger object used to write to our log file
     
     Methods
     -------
@@ -32,7 +34,7 @@ class DataAnalyzer():
 
     """
 
-    def __init__(self, mem_clean_info_df, logfile_name):
+    def __init__(self, mem_clean_info_df: pd.DataFrame, logfile_name: str) -> None:
         """
         Parameters
         ----------
@@ -44,7 +46,8 @@ class DataAnalyzer():
 
         self.mem_clean_info_df = mem_clean_info_df
         self.logfile_name = logfile_name
-        self.logfile = None
+        setup_logging(self.logfile_name)
+        self.logger = logging.getLogger(__name__)
 
     def highest_paid_amount(self) -> pd.DataFrame:
         """
@@ -65,9 +68,7 @@ class DataAnalyzer():
         max_value_member_info = self.mem_clean_info_df[self.mem_clean_info_df['paidAmount'] == max_value]
 
         # Log step
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("Member entrie(s) with the max paidAmount have been retrieved." + "\n")
-        self.logfile.close()
+        self.logger.info("Member entrie(s) with the max paidAmount have been retrieved.")
 
         return max_value_member_info
     
@@ -90,9 +91,7 @@ class DataAnalyzer():
         num_entries = self.mem_clean_info_df['paidAmount'].count()
 
         # Log step
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("Total Sum of paidAmount for all valid member entries "
-                           "and the number of valid member entries has been found." + "\n")
-        self.logfile.close()
+        self.logger.info("Total Sum of paidAmount for all valid member entries "
+                           "and the number of valid member entries has been found.")
 
         return {'total_paid_amount': total_paid_amount, 'num_entries' : num_entries}

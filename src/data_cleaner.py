@@ -8,6 +8,8 @@ This module contains functions for cleaning the initial csv member files.
 """
 
 import pandas as pd
+from logging_setup import setup_logging
+import logging
 
 class MemberDataCleaner():
     """
@@ -23,8 +25,8 @@ class MemberDataCleaner():
         the dataframe of the merged memberInfo and memberPaidInfo csv files
     logfile_name: str
         a formatted string for the name of the logfile
-    logfile: TextIOWrapper | None = None
-        is used to write to the logfile
+    logger: logging.Logger
+        the Logger object used to write to our log file
     
     Methods
     -------
@@ -35,7 +37,7 @@ class MemberDataCleaner():
 
     """
     
-    def __init__(self, mem_info_df, mem_paid_info_df, logfile_name):
+    def __init__(self, mem_info_df: pd.DataFrame, mem_paid_info_df: pd.DataFrame, logfile_name: str) -> None:
         """
         Parameters
         ----------
@@ -46,12 +48,13 @@ class MemberDataCleaner():
         logfile_name: str
             a formatted string for the name of the logfile
         """
-        
+
         self.mem_info_df = mem_info_df
         self.mem_paid_info_df = mem_paid_info_df
         self.mem_info_merged_df = None
-        self.logfile = None
         self.logfile_name = logfile_name
+        setup_logging(self.logfile_name)
+        self.logger = logging.getLogger(__name__)
     
     def keep_only_mem_info(self) -> pd.DataFrame:
         """
@@ -68,12 +71,14 @@ class MemberDataCleaner():
         
         """
 
-        self.mem_info_merged_df = pd.merge(self.mem_info_df, self.mem_paid_info_df, on="memberId", how="left")
+        try:
+            self.mem_info_merged_df = pd.merge(self.mem_info_df, self.mem_paid_info_df, on="memberId", how="left")
+        except Exception:
+            self.logger.exception("Failed to left merge member_info_df with member_paid_info_df on 'memberId'")
+            raise
 
         # Log step
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame." + "\n")
-        self.logfile.close()
+        self.logger.info("member_info DataFrame Left Merged on memberId with the member_paid_info DataFrame.")
         
         return self.mem_info_merged_df
     
@@ -94,26 +99,26 @@ class MemberDataCleaner():
         
         """
 
-        # Fill NaN values with information in the same row. Missing information is not a conflict.
-        clean_names_df = merged_df.copy()
-        clean_names_df['fullName'] = clean_names_df['fullName'].fillna(clean_names_df['firstName'] + " " + clean_names_df['lastName'])
-        clean_names_df['firstName'] = clean_names_df['firstName'].fillna(clean_names_df['fullName'].apply(lambda fullName: fullName.split(" ")[0]))
-        clean_names_df['lastName'] = clean_names_df['lastName'].fillna(clean_names_df['fullName'].apply(lambda fullName: fullName.split(" ")[1]))
-        
-        # Log step
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns." + "\n")
-        self.logfile.close()
+        try:
+            # Fill NaN values with information in the same row. Missing information is not a conflict.
+            clean_names_df = merged_df.copy()
+            clean_names_df['fullName'] = clean_names_df['fullName'].fillna(clean_names_df['firstName'] + " " + clean_names_df['lastName'])
+            clean_names_df['firstName'] = clean_names_df['firstName'].fillna(clean_names_df['fullName'].apply(lambda fullName: fullName.split(" ")[0]))
+            clean_names_df['lastName'] = clean_names_df['lastName'].fillna(clean_names_df['fullName'].apply(lambda fullName: fullName.split(" ")[1]))
+            
+            # Log step
+            self.logger.info("NaN name values have been copied between the ['firstName' and 'lastName'] and 'fullName' columns.")
 
-        # Remove conflicting names and format the dataframe
-        clean_names_df = clean_names_df[(clean_names_df['firstName'] + " " + clean_names_df['lastName']) == clean_names_df['fullName']]
-        clean_names_df = clean_names_df.drop(columns=["firstName", "lastName"])
-        self.mem_info_merged_df = clean_names_df
+            # Remove conflicting names and format the dataframe
+            clean_names_df = clean_names_df[(clean_names_df['firstName'] + " " + clean_names_df['lastName']) == clean_names_df['fullName']]
+            clean_names_df = clean_names_df.drop(columns=["firstName", "lastName"])
+            self.mem_info_merged_df = clean_names_df
+        except Exception:
+            self.logger.exception("Failed to clean name fields in merged member info DataFrame.")
+            raise
 
         # Log step
-        self.logfile = open(self.logfile_name, "a")
-        self.logfile.write("Member entries with conflicting names have been dropped, "
-                           "and 'firstName' and 'lastName' columns have been dropped." + "\n")
-        self.logfile.close()
+        self.logger.info("Member entries with conflicting names have been dropped, "
+                           "and 'firstName' and 'lastName' columns have been dropped.")
 
         return self.mem_info_merged_df
