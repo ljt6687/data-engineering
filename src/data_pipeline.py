@@ -2,7 +2,7 @@
 data_pipeline.py
 Author: Lorenzo Tantalo
 Created: 2025-11-24
-Last Updated: 2025-11-25
+Last Updated: 2025-11-26
 
 This module contains file handling for I/O and calls helper functions
 from other modules in sequence to create the data pipeline.
@@ -64,7 +64,7 @@ class DataPipeline():
         current_time_str = current_time.strftime('%Y_%m_%d_%H_%M_%S_')
         
         # Logfile full path
-        self.logfile_name = PROJECT_ROOT + f"/logs/{current_day_str[:-4]}/{current_day_str}member_info_pipeline_runs.log"
+        self.logfile_name = os.path.join(PROJECT_ROOT, "logs", current_day_str[:-4], f"{current_day_str}member_info_pipeline_runs.log")
         os.makedirs(os.path.dirname(self.logfile_name), exist_ok=True)
         setup_logging(self.logfile_name)
         self.logger = logging.getLogger(__name__)
@@ -75,8 +75,8 @@ class DataPipeline():
 
         # Default csv file paths
         if member_info_filename == None and member_paid_info_filename == None:
-            member_info_filename = PROJECT_ROOT + "/data/input/memberInfo.csv"
-            member_paid_info_filename = PROJECT_ROOT + "/data/input/memberPaidInfo.csv"
+            member_info_filename = os.path.join(PROJECT_ROOT, "data", "input", "memberInfo.csv")
+            member_paid_info_filename = os.path.join(PROJECT_ROOT, "data", "input", "memberPaidInfo.csv")
 
         # Create dataframes
         try:
@@ -93,14 +93,14 @@ class DataPipeline():
 
         # Handle input for output and report filename
         if out_filename == None:
-            self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}cleaned_member_info.csv"
+            self.out_filename = os.path.join(PROJECT_ROOT, "data", "output", current_day_str[:-1], f"{current_time_str}cleaned_member_info.csv")
         else:
             if not out_filename.endswith(".csv"):
-                self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}.csv"
+                self.out_filename = os.path.join(PROJECT_ROOT, "data", "output", current_day_str[:-1], f"{out_filename}.csv")
             else:
-                self.out_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{out_filename}"
+                self.out_filename = os.path.join(PROJECT_ROOT, "data", "output", current_day_str[:-1], f"{out_filename}")
 
-        self.report_filename = PROJECT_ROOT + f"/data/output/{current_day_str[:-1]}/{current_time_str}auto_report.txt"
+        self.report_filename = os.path.join(PROJECT_ROOT, "data", "output", current_day_str[:-1], f"{current_time_str}auto_report.txt")
         
         os.makedirs(os.path.dirname(self.out_filename), exist_ok=True)
         
