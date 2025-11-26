@@ -1,0 +1,14 @@
+PROJECT REPORT
+======================
+Author: Lorenzo Tantalo
+Creation Date: November 25, 2025
+
+The data discussed in this report is only based upon the valid member entries.
+
+After analyzing all valid member data, the member with the maximum paidAmount is Noah Gragson. Noah Gragson has memberId 18 and his paidAmount is 99. This is not a statistical outlier as 99 lies below the Q3 + 1.5(IQR) value of 156.
+The mean paidAmount is just 59.6, and the median paidAmount is 61, showing an approximately symmetric distribution.
+The minimum paidAmount is 10, showing a paidAmount range of 89.
+
+The total paidAmount among the 20 valid member entries is 1192. This also verifies the mean of 59.6.
+
+paidAmount_bar_chart.png shows a bar graph of each valid member and their paidAmount.

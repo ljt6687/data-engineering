@@ -9,7 +9,7 @@ from other modules in sequence to create the data pipeline.
 """
 
 from data_validator import DataValidator
-from data_cleaner import MemberDataCleaner
+from data_cleaner import DataCleaner
 from data_analyzer import DataAnalyzer
 import pandas as pd
 import os
@@ -130,7 +130,7 @@ class DataPipeline():
         data_validator.validate_entry_datatypes(member_info_df=self.member_info_df, member_paid_info_df=self.member_paid_info_df)
 
         # Merge CSV files and remove conflicting names
-        data_cleaner = MemberDataCleaner(mem_info_df=self.member_info_df, mem_paid_info_df=self.member_paid_info_df, logfile_name=self.logfile_name)
+        data_cleaner = DataCleaner(mem_info_df=self.member_info_df, mem_paid_info_df=self.member_paid_info_df, logfile_name=self.logfile_name)
         member_info_merged_df = data_cleaner.keep_only_mem_info()
         conflicts_removed_df = data_cleaner.remove_conflicting_names(member_info_merged_df)
 

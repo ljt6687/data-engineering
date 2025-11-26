@@ -130,7 +130,7 @@ class DataAnalyzer():
         print()
         print(metrics)
         
-        upper_limit = 1.5 * (metrics['75%'] - metrics['25%']) # 1.5 * IQR Rule
-        print(f"1.5 * IQR = {upper_limit}")
+        upper_limit = (1.5 * (metrics['75%'] - metrics['25%'])) + metrics['75%'] # 1.5 * IQR Rule
+        print(f"Q3 + (1.5 * IQR) = {upper_limit}")
 
         

@@ -11,7 +11,7 @@ import pandas as pd
 from logging_setup import setup_logging
 import logging
 
-class MemberDataCleaner():
+class DataCleaner():
     """
     A class used to clean the initial member info csv files.
 
