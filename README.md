@@ -23,7 +23,7 @@ This GitHub repository holds the code for a modular data pipeline that ingests, 
 4. Finding the results
     1. The cleaned CSV file and auto-generated report will be in data -> output -> *todays_date* and are named: "*todays_datetime*_cleaned_member_info.csv" and "*todays_datetime*_auto_report.txt". They are the bottom two files in the directory.
     2. The design document is a markdown file that is named "project_design.md" in the project root.
-    3. There is also a file named "report.txt" in the project root that was manually generated with extra information based upon the default data. There is a supporting chart named "paidAmount_bar_chart.png" also in the project root.
+    3. There is also a file named "report.txt" in the project root that was manually generated with extra information based upon the default data. There is a file named "cleaned_member_info.csv" in the project root to quickly see the expected flat output file.
 5. Extra Features
     1. You can optionally enter file paths to two input csv files of the same format using --Info "*memberInfo file path*" and --PaidInfo "*memberPaidInfo.csv file path*"
     2. You can optionally specify an output file name using --o "*output file name*[.csv]"

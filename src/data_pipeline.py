@@ -27,10 +27,6 @@ class DataPipeline():
         a formatted string for the name of the logfile
     logger: logging.Logger
         the Logger object used to write to our log file
-    member_info_filename: str
-        the full path to the memberInfo.csv
-    member_paid_info_filename: str
-        the full path to the memberPaidInfo.csv
     member_info_df: pd.DataFrame
         the dataframe for the memberInfo.csv file
     member_paid_info_df: pd.DataFrame
