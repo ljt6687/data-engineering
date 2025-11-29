@@ -19,7 +19,8 @@ This GitHub repository holds the code for a modular data pipeline that ingests, 
 2. Install all dependencies
     1. Enter this line: pip install -r requirements.txt
 3. Run main.py
-    1. Enter this line: python main.py
+    1. Enter this line: cd src
+    2. Enter this line: python main.py
 4. Finding the results
     1. The cleaned CSV file and auto-generated report will be in data -> output -> *todays_date* and are named: "*todays_datetime*_cleaned_member_info.csv" and "*todays_datetime*_auto_report.txt". They are the bottom two files in the directory.
     2. The design document is a markdown file that is named "project_design.md" in the project root.
